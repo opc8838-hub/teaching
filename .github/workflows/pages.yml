@@ -30,6 +30,7 @@ jobs:
           cp -r deepseek _site/
           cp -r zhujiang _site/
           cp -r trae-opc _site/
+          cp -r ai-salon _site/
           rm -rf _site/trae-opc/_check
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

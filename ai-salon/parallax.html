@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>辣有道 · 酸菜鱼｜滚动视差演示</title>
+<style>
+:root{--ink:#f3e6c8;--gold:#d8b77a}
+*{box-sizing:border-box;margin:0}
+html,body{background:#0d0c0b;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{height:520vh}
+#amb{position:fixed;inset:-6%;background:url(layers/l0.webp) center/cover;filter:blur(40px) brightness(.35);transform:scale(1.1)}
+#stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.frame{--fw:75dvh;position:relative;height:100dvh;aspect-ratio:3/4;overflow:hidden;box-shadow:0 0 120px #000}
+@media (max-aspect-ratio:3/4){.frame{--fw:100vw;height:auto;width:100vw}.tag{font-size:12px;max-width:none;right:20px}#cap{left:20px;right:20px;max-width:none;bottom:20px;font-size:14px}}
+.frame>*{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity,filter}
+.frame img{object-fit:cover;pointer-events:none;user-select:none}
+#title{display:grid;place-items:start center;padding-top:40%;white-space:nowrap;font:900 calc(var(--fw) * .27)/1 "Songti SC","STSong","SimSun",serif;
+  letter-spacing:.04em;color:var(--gold);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+#title small{display:block;font:600 calc(var(--fw) * .03)/1 system-ui;letter-spacing:.5em;color:var(--ink);text-align:center;margin-bottom:calc(var(--fw) * .03);opacity:.85}
+.tag{position:fixed;left:24px;top:20px;font:500 13px/1.6 system-ui;color:#b9ad97;max-width:300px;z-index:5;transition:opacity .4s}
+.tag b{color:var(--ink);font-weight:600}
+.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font:500 13px system-ui;letter-spacing:.2em;color:#b9ad97;z-index:5;transition:opacity .4s}
+#cap{position:fixed;right:24px;bottom:24px;max-width:340px;font:400 15px/1.7 system-ui;color:#d9ccb2;z-index:5;opacity:0;transition:opacity .5s}
+#cap b{color:var(--ink)}
+.bar{position:fixed;left:0;top:0;height:2px;background:var(--gold);z-index:6;width:0}
+@media (prefers-reduced-motion:reduce){.frame>*{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div id="amb"></div>
+<div id="stage"><div class="frame" id="frame">
+  <img id="l0" src="layers/l0.webp" alt="">
+  <div id="title"><div><small>周 五 上 新</small>酸菜鱼</div></div>
+  <img id="l1" src="layers/l1.webp" alt="">
+  <img id="l2" src="layers/l2.webp" alt="">
+  <img id="l3" src="layers/l3.webp" alt="">
+</div></div>
+<div class="tag"><b>演示</b>　我们 12 月 10 日拆的 4 层，<br>照谷歌官方视差 Skill 的做法搭成网页</div>
+<div class="hint" id="hint">往下滚 ↓</div>
+<div id="cap"><b>图层是模型拆的，动起来的是网页代码。</b><br>背景、主菜、标题、店名各走各的速度，大字夹在桌面和锅中间；没有再生成一张新图。</div>
+<script>
+const $ = id => document.getElementById(id);
+const L0 = $("l0"), L1 = $("l1"), L2 = $("l2"), L3 = $("l3"), T = $("title");
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const fine = matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches;
+let mx = 0, my = 0, tx = 0, ty = 0, sp = 0;
+addEventListener("pointermove", e => { if (!fine) return; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+const qp = new URLSearchParams(location.search).get("p");
+function frame() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const target = qp !== null ? +qp : (max > 0 ? scrollY / max : 0);
+  sp += (target - sp) * (qp !== null ? 1 : .12);
+  mx += (tx - mx) * .08; my += (ty - my) * .08;
+  const p = sp;
+  // 第一段 0–.3：封面，大字夹在背景和锅中间；第二段 .3–.62：镜头推近锅，大字飘走；第三段 .62–1：拉回，标题和店名从不同深度落位，拼回原海报
+  const push = ease(seg(p, .22, .5)), back = ease(seg(p, .5, .78)), land = ease(seg(p, .6, .9));
+  const z = push * (1 - back);
+  L0.style.transform = `translate(${mx * -10}px,${my * -8}px) scale(${1.08 + z * .10 - back * .08})`;
+  L0.style.filter = z > .02 ? `blur(${(z * 4).toFixed(2)}px)` : "none";
+  const to = clamp(1 - seg(p, .18, .42));
+  T.style.opacity = to;
+  T.style.transform = `translate(${mx * -18}px,${my * -12 - seg(p, .12, .45) * 160}px) scale(${1 + seg(p, .12, .45) * .15})`;
+  T.style.visibility = to < .01 ? "hidden" : "visible";
+  L1.style.transform = `translate(${mx * -34}px,${my * -24 + 40 - z * 120 - back * 40}px) scale(${1.04 + z * .55})`;
+  L2.style.opacity = land; L2.style.transform = `translate(${mx * -22}px,${my * -16 + (1 - land) * -140}px) scale(${1 + (1 - land) * .25})`;
+  const l3 = ease(seg(p, .7, .96));
+  L3.style.opacity = l3; L3.style.transform = `translate(${mx * -46}px,${my * -30 + (1 - l3) * 220}px) scale(${1 + (1 - l3) * .5})`;
+  L3.style.filter = l3 < .98 ? `blur(${((1 - l3) * 6).toFixed(2)}px)` : "none";
+  $("bar").style.width = (p * 100).toFixed(2) + "%";
+  $("hint").style.opacity = p > .04 ? 0 : 1;
+  $("cap").style.opacity = p > .9 ? 1 : 0;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

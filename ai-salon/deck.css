@@ -1,0 +1,100 @@
+/* 沿用珠江课件的视觉：纸张 + 墨色 + 群青 + 荧光黄。版面固定 1600×900，整体缩放适配任何投影 */
+:root{--paper:#f5f4ef;--card:#fffefa;--ink:#11130f;--muted:#5c615c;--line:#c9cbc4;--blue:#143bb5;--yellow:#f5ee36;--red:#c2361f;
+--sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;--mono:"JetBrains Mono","Cascadia Mono",Consolas,"Microsoft YaHei UI","Microsoft YaHei",monospace;--ease:cubic-bezier(.22,.68,.18,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--blue)}
+body.dark{background:#11130f}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:58px 72px 60px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.eyebrow{font:500 15px/1 var(--mono);color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--blue)}
+h2{font-size:52px;line-height:1.18;font-weight:800;letter-spacing:-.01em}
+h2 em,h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:23px;line-height:1.55;color:var(--muted);margin-top:12px}
+.lead b{color:var(--ink)}
+mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit;padding:0 2px}
+.grow{flex:1;min-height:0}
+.foot{border-top:1px solid var(--line);padding-top:14px;margin-bottom:8px;font-size:16px;color:var(--muted);display:flex;gap:12px;line-height:1.5}
+.foot b{color:var(--blue);white-space:nowrap}
+
+/* 章节页 */
+.chap{background:#11130f;color:#fff;flex-direction:row;align-items:center;gap:96px;padding-left:110px}
+.chap .no{font:700 300px/1 var(--mono);color:var(--yellow);letter-spacing:-.06em}
+.chap h2{font-size:84px}
+.chap h2 em{color:var(--yellow)}
+.chap p{font-size:28px;line-height:1.6;color:#c4c7bf;margin-top:30px;border-left:3px solid var(--yellow);padding-left:24px;max-width:800px}
+
+/* 视频框 */
+.vid{position:relative;background:#11130f;box-shadow:10px 10px 0 var(--ink);overflow:hidden;display:block}
+.vid video{width:100%;height:100%;object-fit:contain;display:block;background:#11130f}
+.vid .play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--yellow);color:var(--ink);font-size:30px;padding-left:8px}
+.vid.playing .play{display:none}
+.vid .len{position:absolute;right:12px;top:12px;font:500 15px/1 var(--mono);background:rgba(17,19,15,.78);color:#fff;padding:7px 10px}
+.src{font:500 15px/1.6 var(--mono);color:var(--muted)}
+.src a{text-decoration:none}
+
+/* 页脚、讲稿、目录 */
+#bar{position:absolute;left:72px;right:72px;bottom:18px;height:20px;display:flex;align-items:center;gap:18px;font:500 14px/1 var(--mono);color:var(--muted);z-index:5}
+#bar i{flex:1;height:2px;background:var(--line);position:relative}
+#bar i span{position:absolute;left:0;top:0;bottom:0;background:var(--blue);transition:width .4s var(--ease)}
+.dark #bar{color:#8d918a}
+.dark #bar i{background:#3a3d37}
+.dark #bar i span{background:var(--yellow)}
+#notes{position:fixed;right:0;top:0;bottom:0;width:min(440px,90vw);background:var(--card);color:var(--ink);border-left:1px solid var(--line);padding:30px;font-size:18px;line-height:1.75;overflow:auto;z-index:20;box-shadow:-20px 0 60px rgba(0,0,0,.12);white-space:pre-line}
+#toc{position:fixed;inset:0;background:var(--paper);z-index:21;overflow:auto;padding:40px 6vw;columns:2;column-gap:60px}
+#toc button{display:flex;gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;font-size:17px;break-inside:avoid;color:var(--ink)}
+#toc button:hover{color:var(--blue)}
+#toc button i{font:500 14px/1.6 var(--mono);color:var(--blue)}
+#toc button em{margin-left:auto;font:500 14px/1.6 var(--mono);color:var(--muted)}
+[hidden]{display:none!important}
+
+/* 拆层演示 */
+.lab{display:grid;grid-template-columns:1fr 430px;gap:56px;margin-top:22px}
+#scene{position:relative;perspective:1500px;display:grid;place-items:center;touch-action:none}
+#scene .rig{position:relative;height:570px;aspect-ratio:1000/1333;transform-style:preserve-3d}
+#scene .rig>div{position:absolute;inset:0;will-change:transform}
+#scene .rig img{width:100%;height:100%;display:block;pointer-events:none}
+#scene .edge{position:absolute;inset:0;border:1.5px solid var(--blue);opacity:0;pointer-events:none}
+#scene .edge span{position:absolute;left:0;top:-30px;font:600 17px/1 var(--sans);color:#fff;background:var(--blue);padding:6px 9px;white-space:nowrap}
+.ctl{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.ctl label{display:block;font-size:20px;font-weight:700}
+.ctl label small{display:block;font-weight:400;font-size:17px;color:var(--muted);margin:2px 0 8px}
+.ctl input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.who{border-top:2px solid var(--ink);padding-top:14px;font-size:19px;line-height:1.65}
+.who b{color:var(--blue)}
+
+/* 点开放大：播放时挪到 #stage 下铺满整个版面（避开 .rise 留下的 transform） */
+.vid.zoomed{position:absolute!important;left:0;top:0;width:1600px!important;height:900px!important;z-index:8;box-shadow:none;background:#000}
+.vid.zoomed .len{display:none}
+.vid .shut{display:none}
+.vid.zoomed .shut{display:block;position:absolute;right:24px;top:24px;z-index:3;background:var(--yellow);border:0;font-size:22px;font-weight:800;padding:12px 24px}
+.vid video::-webkit-media-controls-overlay-play-button{display:none}
+
+/* 主题标识：每页右上角，一眼看出这页讲谁、它是模型还是功能 */
+#topic{position:absolute;right:72px;top:40px;z-index:4;display:flex;align-items:stretch;box-shadow:5px 5px 0 var(--ink);font-family:var(--sans)}
+#topic b{background:var(--tc);color:var(--tf);font:700 20px/1 var(--mono);padding:11px 13px;border:2px solid var(--ink);border-right:0;display:flex;align-items:center}
+#topic span{background:var(--card);color:var(--ink);font-size:20px;font-weight:800;padding:9px 16px;border:2px solid var(--ink);display:flex;align-items:center;gap:12px;white-space:nowrap}
+#topic small{font-size:15px;font-weight:500;color:var(--muted)}
+#topic.in{animation:topicIn .55s var(--ease) backwards}
+@keyframes topicIn{from{opacity:0;transform:translateX(24px)}}
+
+/* 动效：翻页淡入，全文按阅读顺序逐字浮现（--d/--md/--cd 由 deck.js 首次翻到该页时算好），单页 2 秒内全部出完 */
+.c{display:inline-block}
+.slide.on{animation:pageIn .24s ease-out backwards}
+@keyframes pageIn{from{opacity:0}}
+.slide.on .c{animation:charIn .45s var(--ease) backwards;animation-delay:var(--d,0ms)}
+@keyframes charIn{from{opacity:0;transform:translateY(.4em);filter:blur(4px)}}
+.slide.on mark{animation:markIn .26s ease-out backwards;animation-delay:var(--md,0ms)}
+.slide.on .prompt mark{animation:none}
+@keyframes markIn{from{opacity:0}}
+.slide.on .eyebrow{animation:eyeIn .32s var(--ease) backwards}
+@keyframes eyeIn{from{opacity:0;transform:translateX(-14px)}}
+.slide.on .rise,.slide.on .grow>*,.slide.on :is(.steps,.pts,.asks)>li,.slide.on .cmp tr,.slide.on>.foot,.slide.on.chap p,.slide.on .full>.vid{animation:rise .42s var(--ease) backwards;animation-delay:var(--cd,0ms)}
+.slide.on .grow>.nr{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.slide.on,.slide.on *,#topic.in{animation:none!important}}
