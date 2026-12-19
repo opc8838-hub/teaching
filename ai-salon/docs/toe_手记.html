@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Today on Earth · 制作手记</title><style>body{margin:0;background:#f4f1e8;color:#11130f;font:18px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:56px 28px 96px}h1{font-size:34px;line-height:1.3}h2{margin-top:2.2em;font-size:24px;border-top:2px solid #11130f;padding-top:.6em}
+h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;margin:1em 0}th,td{border:1px solid #c9c3b3;padding:6px 10px;vertical-align:top;text-align:left}th{background:#ebe5d6}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid #6b4fd8;background:#fffefa}code{font-size:13px;word-break:break-all}pre{white-space:pre-wrap;background:#fffefa;padding:12px;border:1px solid #c9c3b3}
+nav{font-size:15px;margin-bottom:24px}nav a{color:#6b4fd8;margin-right:18px}</style></head><body><main><nav><a href="toe_手记.html">制作手记</a><a href="toe_文件说明.html">文件怎么放</a><a href="toe_X文案.html">对外文案和数字出处</a></nav><h1>我让 AI 从一只螃蟹身边，一路倒着飞出地球</h1>
+<p>给我的公益网站 Today on Earth 做这条 42 秒的三维宣传片时，我和 AI 反复掰扯的，居然是「往后退」这三个字。</p>
+<p>网站每天早晚从全球摄像头里选画面，让人开一扇窗看看别处。我想把这个过程倒过来拍。镜头贴着沙面，从一只沙蟹身边往后飞，穿过礁石、掠过海鸥、超过客机，直到看见整颗地球。地球翻开的第一扇窗里，还是那只螃蟹。</p>
+<p><strong>第一回，我嫌它太晃。第二回，我又嫌它没穿梭感。</strong></p>
+<p>一开始试过海螺。镜头一动，螃蟹反而越变越大，海面有时还会停住。后来让 Codex 和 Claude 写 Python、做预演、查错，在 Blender 里把场景搭出来。</p>
+<p>螃蟹横着走，踩住沙子的脚尖不能跟着身体滑。光开头那片沙地，就做了 138,690 粒立体砂砾。</p>
+<p>我说要穿梭，AI 给自己定了个规矩，每两秒就得有东西擦过镜头。看着像一路在躲障碍。我让它先把运动理顺。看完下一版，我又说了这么一句。</p>
+<blockquote>
+<p>往后飞流畅，就是没有大幅度的左右穿梭啊。</p>
+</blockquote>
+<p>原来镜头升得太早，身边没了参照物，拐再大的弯也看不出来。我们让相机多在低处飞一会儿，从两块岩石中间退出来，再穿过石拱。路线定了，我还想加一条红砂岩海蚀沟。这次镜头照旧走，让地形去配合它。</p>
+<p><strong>最后一次返工，只为一扇窗的四个角。</strong></p>
+<p>片尾的空间站原本像被人挪开，给标题腾地方。我看着别扭。改完后，它一直沿轨道走，直到被地球一点点挡住。</p>
+<p>再看样片，螃蟹那扇窗翻起来的一瞬间，圆角外竟然露出一块方形黑底。我们停在翻转途中，放大四个角逐帧检查。最后单独重做了 79 帧，让空出来的地方露出下面的地表。</p>
+<p>中途还换了台电脑。旧机用 i3-12100F 跑，新机换成了 9700X 和 RX 9070 XT。让 Blender 复用场景数据后，测试的同一帧从 465 秒缩到 79 秒。最后一段显卡却没能载入纹理，又交给 CPU 算完，保住了原来的画质设置。</p>
+<p>全片 1,010 帧。留意第 33 秒。你以为已经离那片海滩很远了，一翻窗，又回到了它面前。</p>
+<p>今天，你想从哪扇窗看看地球？</p>
+<p><strong>todayonearth.cn</strong>　#TodayOnEarth #独立开发 #Blender #AI协作</p>
+<hr />
+<h2>制作手记与配图说明</h2>
+<p>上面是可直接复制的社媒正文。以下是扩写素材、配图顺序和内部核验记录。</p>
+<blockquote>
+<p><strong>发布前请留意</strong>　两版 MP4 都带有参考片的临时音轨，仅供内部审片。公开发视频前，请换成已获授权的声音，或先确认现有音轨的使用许可。官网窗口影像的外发范围也需单独确认。参考图片与冻结检查图请勿当作正片实拍素材。</p>
+</blockquote>
+<h3>建议的九张配图</h3>
+<p>封面用第 1 张，末图回到网站。第 3、4 张适合相邻展示，第 8 张可放大看左上角。图片都在 社媒配图。</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>图片</th>
+<th>配文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>晨光下的沙蟹</td>
+<td>镜头离沙面只有几厘米。先看脚有没有踩稳。</td>
+</tr>
+<tr>
+<td>02</td>
+<td>红砂岩海蚀沟</td>
+<td>路线已经定了，我还想要这条沟。于是沿着镜头的来路搭起两面岩壁。</td>
+</tr>
+<tr>
+<td>03</td>
+<td>冻结检查图</td>
+<td>暂时拿掉运动拖影，单独看四只鸟的翅膀、嘴和脚。此图未进正片。</td>
+</tr>
+<tr>
+<td>04</td>
+<td>海鸥正片帧</td>
+<td>同一时刻，镜头正在转弯。翅尖会虚，海岸也跟着倾斜。</td>
+</tr>
+<tr>
+<td>05</td>
+<td>崖顶花海</td>
+<td>从拱下穿出来，才看清头顶还有一片花。</td>
+</tr>
+<tr>
+<td>06</td>
+<td>客机掠过</td>
+<td>让客机和镜头往接近的方向飞，留出看清机身的时间。</td>
+</tr>
+<tr>
+<td>07</td>
+<td>地球和空间站</td>
+<td>看左边这座空间站。再过几秒，球体会把它慢慢挡住。</td>
+</tr>
+<tr>
+<td>08</td>
+<td>翻窗修改前后</td>
+<td>左边是我看到的黑色方边，右边能从圆角外看到原来的地表。</td>
+</tr>
+<tr>
+<td>09</td>
+<td>官网落版</td>
+<td>108 个不同地点，加上开头的小螃蟹，刚好 109 扇窗。</td>
+</tr>
+</tbody>
+</table>
+<h3>谁做了什么</h3>
+<p>我提出从小动物一路后拉到官网的构想，参考了 iPhone Duo 宣传片的运动和节奏。我看不同版本的预演，决定运镜、地貌和片尾方案，指出看起来不自然的地方。Codex 和 Claude 先后参与方案比较、脚本编写、场景搭建、审图和返工。Claude 参与第二轮相机路线调整和分段复审，Codex 接手新机上的性能测试、续渲、合成和交付检查。</p>
+<p>下面把我的审片意见与程序、AI 复查发现的问题分开记录。引号内为当时的原话，其他部分为制作记录整理。</p>
+<h3>从预演到锁定镜头</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>谁发现了什么</th>
+<th>改动与复查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成视频试验</td>
+<td>我希望小蟹横行，镜头不断远离。早期图生视频容易放大动物，水面也会停住。</td>
+<td>试过首尾帧约束和变速。正式开场改用三维建模，每条步足五个活动节段。支撑时锁住落脚点，抬脚时再向前探。</td>
+</tr>
+<tr>
+<td>第一轮预演</td>
+<td>我觉得景别太少，横移太多，还要求地球上的窗口各有不同。</td>
+<td>加入海岸、鸟群、云层与客机。片尾按地点去重，保留一格回扣开场。</td>
+</tr>
+<tr>
+<td>第二轮预演</td>
+<td>我说「感觉你是在震动一样的」。旧规则逼着相机频繁拐弯，还得每隔一两秒换景。</td>
+<td>撤掉强制切换地貌和近物擦镜的时间表。先做低精度运动预演，单看路径、侧倾和升高是否连贯。</td>
+</tr>
+<tr>
+<td>调整路线</td>
+<td>画面顺了，我还是看不到左右穿梭。早版到 16 秒已经升到约 40 米，22 秒到了约 1 公里。</td>
+<td>延长低空段，安排近物在左右交替出现，让转弯带少量侧倾。确认「运动轨迹对了」后锁定相机。</td>
+</tr>
+<tr>
+<td>地貌与生物</td>
+<td>我要求加花草、鸟和红砂岩海蚀柱，保留此前认可的运动。</td>
+<td>调整沟口、岩层、崖脚湿带和倒影。四只海鸥分时离地，分别检查冻结画面和 13–15.5 秒的运动样片。</td>
+</tr>
+<tr>
+<td>六秒接缝</td>
+<td>制作复查发现开场与海岸交接处的相机朝向跳了 2.79°。</td>
+<td>修正交界处的朝向过渡，更新锁定表。成片复核了远山轮廓、运动方向和前后帧差。</td>
+</tr>
+<tr>
+<td>海鸥的快门</td>
+<td>Claude 复审时撤回了之前建议的 180° 快门。转向太快，背景和鸟一起糊了。</td>
+<td>海岸段恢复 90°，24 帧每秒时相当于曝光 1/96 秒。检查图看形态，连续画面看起飞和滑翔。</td>
+</tr>
+<tr>
+<td>空间站</td>
+<td>我选中翻窗方案，又说「A版本不错，就是太空站往后移走很傻」。</td>
+<td>重新设计三维轨迹和遮挡。34.50 秒开始被球体挡住，35.375 秒完全消失。轨道和模型采用展示比例。</td>
+</tr>
+<tr>
+<td>翻窗</td>
+<td>我认可前后两段，最后指出圆角外露出黑色方边。</td>
+<td>按原相机与太阳方向重建圆角下的地表，只替换 0785–0863 共 79 帧。放大看 0793、0796、0799、0804，再看群窗展开和官网衔接。</td>
+</tr>
+</tbody>
+</table>
+<h3>用过的软件、素材与机器</h3>
+<ul>
+<li><strong>试验和制作</strong>　早期测试 MiniMax 海螺 H3-Max。正式镜头使用 Blender、Cycles 和 Python。NumPy、OpenCV 用于计算路径、处理图层、对比成图和检查帧差。FFmpeg 负责从原图分别编码两版 MP4、合入声音并解码复核。</li>
+<li><strong>场景细节</strong>　开头相机离沙面约 2.24–4.41 厘米。按落脚位置给 796 颗散砂设置位移。泡沫由程序生成。地球、星空和空间站使用 NASA 的 Blue Marble、Deep Star Maps 2020 和 ISS 三维模型等资料。晨光采用 Poly Haven 的 Qwantani Sunrise Pure Sky 和 Umhlanga Sunrise，作者为 Greg Zaal、Jarod Guest。片尾使用 Today on Earth 的窗口存档与页面图层。</li>
+<li><strong>旧机</strong>　Intel Core i3-12100F，4 核，GeForce GT 610 未参与 Cycles 加速。开场制作记录为 Blender 4.2.3 LTS，以 CPU 渲染。</li>
+<li><strong>新机</strong>　Windows，AMD Ryzen 7 9700X，8 核 16 线程，Radeon RX 9070 XT 16 GB，系统内存 16 GB。使用 Blender 4.5.3 LTS、Python 3.12.14。新机海岸段保持 1920×1080、40 采样、90° 快门、AgX 与 OpenImageDenoise。</li>
+<li><strong>接力</strong>　12 月 16 日转移时首尾共完成 650 帧。新机补中间 360 帧，覆盖 13 秒至 28 秒之前。12 月 17 日 09 时 05 分渲染结束，随后完成两版编码和技术复查。</li>
+</ul>
+<h3>为什么换了显卡，还要重新安排渲染</h3>
+<p>我要求保持画质，把同一个镜头拿到两台机器上计时。新机第一次构建场景加速结构时就遇到虚拟内存不足。经过授权临时增加 48 GiB 分页文件，测试普通 HIP 和 HIP RT，最终选用普通 HIP，关掉 HIP RT，并让相邻帧复用已经准备好的场景数据。</p>
+<table>
+<thead>
+<tr>
+<th>同一帧的原层测试</th>
+<th style="text-align: right;">旧机 CPU</th>
+<th style="text-align: right;">新机 GPU 复用场景后</th>
+<th style="text-align: right;">加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0307</td>
+<td style="text-align: right;">464.891 秒</td>
+<td style="text-align: right;">78.734 秒</td>
+<td style="text-align: right;">5.90 倍</td>
+</tr>
+<tr>
+<td>0311</td>
+<td style="text-align: right;">558.969 秒</td>
+<td style="text-align: right;">83.062 秒</td>
+<td style="text-align: right;">6.73 倍</td>
+</tr>
+</tbody>
+</table>
+<p>这是两帧的实测，包含场景准备等开销，不能外推成全片平均。0307 在新机首次单独测试用了 134.907 秒，其中真正追踪光线只用了 6.67 秒。继续优化场景准备比砍掉采样更有用。不同设备的原层存在细微像素差，复查了轮廓、泡沫、倒影和色调。</p>
+<p>海岸到空中、空中到轨道有 47 张双层画面。先连续算完同一层，再合成，减少反复载入大场景。最后一段的轨道纹理在显卡上分配失败，保留已完成的空中层，仅将 24 张轨道层交给 CPU，原尺寸纹理与采样不变。两段过渡都从原层重算，与已保存的合成图逐像素一致。</p>
+<h3>成片核验与留档</h3>
+<p>两版均为 24 fps，1,010 帧，时长约 42.083 秒。高清版 1920×1080，手机版 1280×720。两版都从 PNG 单独编码为 H.264，色彩标记 BT.709，音频 AAC 单声道 44.1 kHz。</p>
+<p>每 24 帧为一组，核对帧号、哈希、采样、原层、成图与异常颜色。两个 MP4 都完整解码，音画时间戳连续，解码音轨相同，与参考音轨的相关系数为 0.9996378。0358、0364、0440 的亮度反转逐处复查，均伴随近处岩体遮挡变化。</p>
+<p>看过高清全部帧的缩图、手机版抽帧、关键位置放大图，听完了解码试听副本。未完成播放器实时全速、半速通看、实体耳机监听或手机真机复查。保留的观察项包括约 12 秒的水面亮带、13–19 秒间部分过于整齐的白浪、21.5 秒较模糊的鸟影、22–24 秒右侧地平线和海岸岩链。技术检查通过，公开发布前仍需做最终视听检查。</p>
+<ul>
+<li>高清审片版　SHA-256 <code>3b30776e020c98b40adfd5db46d1eaab7f4e50026c9b09f6dd29af3bf957493a</code></li>
+<li>手机审片版　SHA-256 <code>6a2057da592b10b0e130cda02c2fccaf0fd8daee2ac86deaad4f073d6dafaf60</code></li>
+<li>全片原图　按最终放映顺序编号 0000–1009，含修正后的 79 张翻窗图。用帧号除以 24 可换算出秒数。</li>
+<li>制作过程与素材　含试渲、原图层、旧版翻窗、参考图、检查图和纹理。与成片选帧分开存放。</li>
+</ul>
+<p><strong>归档说明</strong>　社媒配图是独立副本。两版成片与大部分原图使用 NTFS 硬链接保留原工作目录中的访问路径，共享同一份文件内容。需要修改时请先另存副本。这份归档可用于剪辑、换音轨和重新编码。重新调整三维场景或运镜则需要另行恢复 Blender 工程和脚本。</p></main></body></html>
